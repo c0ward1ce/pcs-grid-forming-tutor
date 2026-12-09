@@ -1,0 +1,17 @@
+# 系统垃圾与临时文件
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+
+# 发行打包产物（建议上传到 GitHub Releases，不入库）
+*.zip
+
+# 个人本地进度或私有覆盖配置
+local-progress.md
+progress.md
+*.local.md
+
+# 作者本地发布备忘（如不想传到公开仓库，保持忽略；或发完后手动删除）
+GITHUB_PUBLISH_GUIDE.md
