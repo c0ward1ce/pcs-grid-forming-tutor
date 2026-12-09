@@ -147,9 +147,19 @@
 
 ## 安装指南
 
-请克隆本仓库或从 [Releases](https://github.com/c0ward1ce/pcs-grid-forming-tutor/releases) 下载压缩包。推荐直接使用仓库内置脚本安装，或手动复制 **`pcs-grid-forming-tutor/` 整目录**（必须包含 `SKILL.md` 和 `references/`）：
+你可以直接让 AI 助手帮你自动安装并上手，也可以下载 [Releases](https://github.com/c0ward1ce/pcs-grid-forming-tutor/releases) 压缩包或克隆仓库后用脚本安装（**必须整目录保留 `SKILL.md` 与 `references/`**）：
 
-### 方式 1：一键脚本安装（推荐）
+### 方式 1：直接发给你的 AI 助手自动安装并带你上手（最省心）
+
+把下面这段话直接复制发给你的 AI 编程助手（Antigravity / Claude Code / Cursor / Codex 等），它会自动安装并在完成后向你介绍整个项目的用途与用法：
+
+```text
+帮我安装这个 GitHub 仓库里的 Agent Skill：https://github.com/c0ward1ce/pcs-grid-forming-tutor 。
+1. 请把仓库里的 pcs-grid-forming-tutor 整个文件夹安装到我的全局 skills 目录（注意不要套两层同名文件夹），并核验 SKILL.md 和 references/ 是否完整；
+2. 安装完成后，请通读仓库里的 README.md 和 SKILL.md，用简明清晰的语言向我介绍：① 这个项目是干嘛的、相比直接问 AI 有什么优势；② 它支持哪些学习节奏、知识模块、提问侧重和资料溯源/配图功能；③ 我平时该怎么触发、怎么填写自己的工程参数口径；④ 最后给我 3 条可直接复制开用的入门示例，并提醒我新开对话生效。
+```
+
+### 方式 2：一键脚本安装（推荐本地压缩包/克隆用户）
 
 - **Windows**：直接双击运行 `scripts/install.bat`（支持选择 Antigravity 全局、Claude Code 全局、项目级或自定义目录，自动校验文件完整性）。
 - **macOS / Linux**：
@@ -157,7 +167,7 @@
   bash ./scripts/install.sh
   ```
 
-### 方式 2：手动拷贝与多客户端目录速查
+### 方式 3：手动拷贝与多客户端目录速查
 
 | 客户端 / 工具 | 个人全局目录 | 项目级共享目录 |
 | :--- | :--- | :--- |
