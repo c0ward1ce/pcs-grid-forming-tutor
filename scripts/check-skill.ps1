@@ -1,7 +1,7 @@
 ﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
-    只读质量自检脚本：校验 pcs-grid-forming-tutor 开源仓库结构、链接、48课完整性、脱敏与简体中文规范。
+    只读质量自检脚本：校验 pcs-grid-forming-tutor 开源仓库结构、链接、模块化课程完整性、SVG 安全、脱敏与简体中文规范。
 #>
 
 $ErrorActionPreference = 'Stop'
@@ -55,6 +55,7 @@ if (Test-Path $skillMdPath) {
 # 4. README.md 相对链接校验
 $readmePath = Join-Path $repoRoot 'README.md'
 Add-CheckResult (Test-Path $readmePath) 'README.md 存在'
+$readmeRaw = ''
 if (Test-Path $readmePath) {
     $readmeRaw = Get-Content -Path $readmePath -Raw -Encoding UTF8
     $readmeLinks = [regex]::Matches($readmeRaw, '\]\(\./([^)#]+)\)')
@@ -69,20 +70,50 @@ if (Test-Path $readmePath) {
     Add-CheckResult ($brokenReadmeLinks.Count -eq 0) 'README.md 相对链接全部有效' ($brokenReadmeLinks -join ', ')
 }
 
-# 5. 48 课与 5 类侧重画像覆盖检查
-$currPath = Join-Path $skillDir 'references\curriculum-48-lessons.md'
+# 5. 模块化课程体系（8 模块 + 4 节奏 + 5 侧重）检查
+$currPath = Join-Path $skillDir 'references\curriculum-modular.md'
+$oldCurrPath = Join-Path $skillDir 'references\curriculum-48-lessons.md'
+Add-CheckResult (-not (Test-Path $oldCurrPath)) '已移除固定 48 课客制化文件'
 if (Test-Path $currPath) {
     $currRaw = Get-Content -Path $currPath -Raw -Encoding UTF8
-    $lessonHits = [regex]::Matches($currRaw, '第 \d+ 课：')
-    Add-CheckResult ($lessonHits.Count -eq 48) ("48 课参考目录完整 (当前检出 {0} 课)" -f $lessonHits.Count)
+    $missingMods = @()
+    for ($i = 1; $i -le 8; $i++) {
+        if ($currRaw -notmatch ("### M{0} ·" -f $i)) {
+            $missingMods += ("M{0}" -f $i)
+        }
+    }
+    Add-CheckResult ($missingMods.Count -eq 0) '8 大知识模块 (M1~M8) 完整' ($missingMods -join ', ')
+
+    $hasPaces = ($currRaw -match '极速入门') -and ($currRaw -match '岗位实战') -and ($currRaw -match '系统深造') -and ($currRaw -match '按需点菜')
+    Add-CheckResult $hasPaces '4 种弹性学习节奏预设完整'
+
     $hasProfiles = ($currRaw -match '概念入门') -and ($currRaw -match '数学建模') -and ($currRaw -match '嵌入式 DSP') -and ($currRaw -match '现场调试') -and ($currRaw -match '并网标准')
     Add-CheckResult $hasProfiles '5 类学习侧重画像完整定义'
 } else {
-    Add-CheckResult $false 'curriculum-48-lessons.md 存在'
+    Add-CheckResult $false 'curriculum-modular.md 存在'
 }
 
-# 6. 脱敏规则与纯繁体字扫描（扫描公开目录所有 .md / .ps1 / .sh / LICENSE）
-$publicExtensions = @('*.md', '*.sh', 'LICENSE')
+# 6. SVG 静态资产与安全性校验
+$expectedSvgs = @('hero-banner.svg', 'focus-switch-demo.svg', 'workflow-animation.svg')
+$svgIssues = @()
+foreach ($svgName in $expectedSvgs) {
+    $svgPath = Join-Path $repoRoot ("assets\" + $svgName)
+    if (-not (Test-Path $svgPath)) {
+        $svgIssues += ("缺失:{0}" -f $svgName)
+        continue
+    }
+    $svgTxt = Get-Content -Path $svgPath -Raw -Encoding UTF8
+    if ($svgTxt -match '<script') {
+        $svgIssues += ("含script标签:{0}" -f $svgName)
+    }
+    if ($readmeRaw -and ($readmeRaw -notmatch [regex]::Escape($svgName))) {
+        $svgIssues += ("README未引用:{0}" -f $svgName)
+    }
+}
+Add-CheckResult ($svgIssues.Count -eq 0) 'SVG 动态演示资产存在、无 script 且已在 README 引用' ($svgIssues -join ', ')
+
+# 7. 脱敏规则与纯繁体字扫描
+$publicExtensions = @('*.md', '*.sh', '*.svg', 'LICENSE')
 $scanFiles = Get-ChildItem -Path $repoRoot -Recurse -File -Include $publicExtensions | Where-Object {
     $_.Name -ne 'GITHUB_PUBLISH_GUIDE.md'
 }
@@ -108,7 +139,7 @@ Add-CheckResult ($tradHits.Count -eq 0) '语言检查：无繁体字混入' ($tr
 
 Write-Host '----------------------------------------------'
 if ($failures.Count -eq 0) {
-    Write-Host ("所有检查通过，共检查 {0} 个公开文档与脚本。" -f $scanFiles.Count) -ForegroundColor Green
+    Write-Host ("所有检查通过，共检查 {0} 个公开文档、SVG 与脚本。" -f $scanFiles.Count) -ForegroundColor Green
     exit 0
 } else {
     Write-Host ("检查失败，共发现 {0} 项问题。" -f $failures.Count) -ForegroundColor Red

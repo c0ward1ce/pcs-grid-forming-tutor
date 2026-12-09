@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="100%" role="img" aria-label="PCS Grid-Forming Tutor 动态横幅">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071324"/>
+      <stop offset="55%" stop-color="#0d2240"/>
+      <stop offset="100%" stop-color="#102d54"/>
+    </linearGradient>
+    <linearGradient id="waveA" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="waveB" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.12"/>
+      <stop offset="50%" stop-color="#34d399" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="waveC" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.12"/>
+      <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.12"/>
+    </linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#38bdf8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <clipPath id="bannerClip">
+      <rect x="0" y="0" width="900" height="220" rx="16"/>
+    </clipPath>
+    <style>
+      .title { font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; font-weight: 700; fill: #f8fafc; }
+      .sub { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-weight: 400; fill: #cbd5e1; }
+      .pill-txt { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 600; fill: #e0f2fe; }
+      .wave-scroll-a { animation: slideA 6s linear infinite; }
+      .wave-scroll-b { animation: slideB 6s linear infinite; }
+      .wave-scroll-c { animation: slideC 6s linear infinite; }
+      .pulse-dot { animation: dotPulse 2.4s ease-in-out infinite; }
+      @keyframes slideA {
+        0% { transform: translateX(0px); }
+        100% { transform: translateX(-180px); }
+      }
+      @keyframes slideB {
+        0% { transform: translateX(-60px); }
+        100% { transform: translateX(-240px); }
+      }
+      @keyframes slideC {
+        0% { transform: translateX(-120px); }
+        100% { transform: translateX(-300px); }
+      }
+      @keyframes dotPulse {
+        0%, 100% { opacity: 0.45; r: 3.5; }
+        50% { opacity: 1; r: 5.5; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#bannerClip)">
+    <rect x="0" y="0" width="900" height="220" fill="url(#bgGrad)"/>
+    <rect x="0" y="0" width="900" height="220" fill="url(#grid)"/>
+
+    <!-- 三相流动正弦波 (0° / -120° / +120°) -->
+    <g opacity="0.72">
+      <path class="wave-scroll-a" fill="none" stroke="url(#waveA)" stroke-width="2.4"
+        d="M -180 118 Q -135 58 -90 118 T 0 118 T 90 118 T 180 118 T 270 118 T 360 118 T 450 118 T 540 118 T 630 118 T 720 118 T 810 118 T 900 118 T 990 118 T 1080 118"/>
+      <path class="wave-scroll-b" fill="none" stroke="url(#waveB)" stroke-width="2.0"
+        d="M -180 118 Q -135 58 -90 118 T 0 118 T 90 118 T 180 118 T 270 118 T 360 118 T 450 118 T 540 118 T 630 118 T 720 118 T 810 118 T 900 118 T 990 118 T 1080 118"/>
+      <path class="wave-scroll-c" fill="none" stroke="url(#waveC)" stroke-width="2.0"
+        d="M -180 118 Q -135 58 -90 118 T 0 118 T 90 118 T 180 118 T 270 118 T 360 118 T 450 118 T 540 118 T 630 118 T 720 118 T 810 118 T 900 118 T 990 118 T 1080 118"/>
+    </g>
+
+    <!-- 半透明中央遮罩保证文字高对比度 -->
+    <rect x="85" y="28" width="730" height="164" rx="14" fill="#071324" fill-opacity="0.72" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="1"/>
+
+    <!-- 状态光点 -->
+    <circle cx="115" cy="52" r="4" fill="#34d399" class="pulse-dot"/>
+    <text x="128" y="56" font-family="Segoe UI, sans-serif" font-size="11" fill="#34d399" letter-spacing="1.2">GRID-FORMING AGENT SKILL · ZERO DEPENDENCY</text>
+
+    <!-- 主标题与副标题 -->
+    <text x="450" y="98" text-anchor="middle" font-size="34" class="title">PCS Grid-Forming Tutor</text>
+    <text x="450" y="130" text-anchor="middle" font-size="16" class="sub">储能变流器构网控制 · 自适应节奏 Agent Skill</text>
+
+    <!-- 底部三个特性胶囊 -->
+    <g transform="translate(150, 150)">
+      <rect x="0" y="0" width="186" height="28" rx="14" fill="#0ea5e9" fill-opacity="0.2" stroke="#38bdf8" stroke-opacity="0.5"/>
+      <text x="93" y="18" text-anchor="middle" class="pill-txt">8 大知识模块 × 自定节奏</text>
+
+      <rect x="206" y="0" width="160" height="28" rx="14" fill="#10b981" fill-opacity="0.2" stroke="#34d399" stroke-opacity="0.5"/>
+      <text x="286" y="18" text-anchor="middle" class="pill-txt">5 类学习侧重动态切换</text>
+
+      <rect x="386" y="0" width="214" height="28" rx="14" fill="#f59e0b" fill-opacity="0.18" stroke="#fbbf24" stroke-opacity="0.5"/>
+      <text x="493" y="18" text-anchor="middle" class="pill-txt">严守等功率与离散 PI 口径</text>
+    </g>
+  </g>
+</svg>

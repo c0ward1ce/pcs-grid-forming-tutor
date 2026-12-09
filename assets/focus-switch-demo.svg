@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="100%" role="img" aria-label="同一知识点在不同学习侧重下的动态输出切换演示">
+  <defs>
+    <style>
+      .hdr { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #e2e8f0; }
+      .lbl { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 600; fill: #94a3b8; }
+      .txt { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; fill: #f1f5f9; }
+      .code { font-family: Consolas, "Courier New", monospace; font-size: 12px; fill: #7dd3fc; }
+      .tag { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; }
+      .scene1 { animation: fadeScene1 10s infinite; }
+      .scene2 { animation: fadeScene2 10s infinite; }
+      .tab1 { animation: tabGlow1 10s infinite; }
+      .tab2 { animation: tabGlow2 10s infinite; }
+      @keyframes fadeScene1 {
+        0%, 44% { opacity: 1; }
+        50%, 94% { opacity: 0; }
+        100% { opacity: 1; }
+      }
+      @keyframes fadeScene2 {
+        0%, 44% { opacity: 0; }
+        50%, 94% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+      @keyframes tabGlow1 {
+        0%, 44% { opacity: 1; }
+        50%, 94% { opacity: 0.35; }
+        100% { opacity: 1; }
+      }
+      @keyframes tabGlow2 {
+        0%, 44% { opacity: 0.35; }
+        50%, 94% { opacity: 1; }
+        100% { opacity: 0.35; }
+      }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="300" rx="14" fill="#0b1324" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- 顶栏 -->
+  <rect x="0" y="0" width="900" height="44" rx="14" fill="#111c33"/>
+  <rect x="0" y="24" width="900" height="20" fill="#111c33"/>
+  <circle cx="22" cy="22" r="5" fill="#ef4444"/>
+  <circle cx="40" cy="22" r="5" fill="#f59e0b"/>
+  <circle cx="58" cy="22" r="5" fill="#22c55e"/>
+  <text x="82" y="27" class="hdr">动态侧重演示 · 同一个知识点（VSG 虚拟惯量与阻尼），不同提问侧重切换不同结构</text>
+
+  <!-- 顶部双幕切换指示胶囊 -->
+  <g transform="translate(625, 10)">
+    <g class="tab1">
+      <rect x="0" y="0" width="122" height="24" rx="12" fill="#0284c7"/>
+      <text x="61" y="16" text-anchor="middle" class="tag" fill="#ffffff">1. 物理直觉型</text>
+    </g>
+    <g class="tab2">
+      <rect x="132" y="0" width="126" height="24" rx="12" fill="#059669"/>
+      <text x="195" y="16" text-anchor="middle" class="tag" fill="#ffffff">2. DSP 代码型</text>
+    </g>
+  </g>
+
+  <!-- 左侧：用户提问气泡容器 -->
+  <rect x="24" y="62" width="320" height="214" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="42" y="86" class="lbl">USER PROMPT（提问信号）</text>
+
+  <!-- 右侧：Skill 输出容器 -->
+  <rect x="364" y="62" width="512" height="214" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="384" y="86" class="lbl">SKILL DYNAMIC OUTPUT（动态装配输出）</text>
+
+  <!-- 第 1 幕：物理直觉型 -->
+  <g class="scene1">
+    <rect x="40" y="102" width="288" height="96" rx="8" fill="#172554" stroke="#38bdf8" stroke-opacity="0.5"/>
+    <text x="54" y="128" class="txt">“用 pcs-grid-forming-tutor</text>
+    <text x="54" y="150" class="txt">通俗讲一下 VSG 虚拟惯量，</text>
+    <text x="54" y="172" class="txt">先建立物理直觉，少放公式。”</text>
+    <rect x="40" y="214" width="144" height="26" rx="6" fill="#0284c7" fill-opacity="0.22" stroke="#38bdf8" stroke-opacity="0.4"/>
+    <text x="112" y="231" text-anchor="middle" class="tag" fill="#7dd3fc">命中：物理直觉画像</text>
+
+    <rect x="382" y="100" width="476" height="160" rx="8" fill="#111827" stroke="#38bdf8" stroke-opacity="0.35"/>
+    <text x="400" y="124" class="hdr" fill="#38bdf8">M3 模块 · 物理直觉视角（极简骨架方程）</text>
+    <text x="400" y="150" class="txt">• 类比：真实同步机靠重铁飞轮存动能；VSG 靠算法调直流母线吐能量</text>
+    <text x="400" y="174" class="txt">• 骨架：Pm - Pe - D*Δω = J * dω/dt（负载阶跃瞬间靠 J 托住频率变化率）</text>
+    <text x="400" y="198" class="txt">• 少公式总结：J 决定频率跌得慢不慢，D 决定稳态跌多少与震不震荡</text>
+    <text x="400" y="222" class="txt" fill="#93c5fd">• 随堂测验：3~5 道偏因果方向判断的单选题 + 末尾弹性进度卡</text>
+    <text x="400" y="246" class="lbl">口径已对齐：等功率变换 · 发出感性无功为正</text>
+  </g>
+
+  <!-- 第 2 幕：DSP 代码实现型 -->
+  <g class="scene2">
+    <rect x="40" y="102" width="288" height="96" rx="8" fill="#064e3b" stroke="#34d399" stroke-opacity="0.5"/>
+    <text x="54" y="128" class="txt">“按嵌入式 DSP 离散实现讲</text>
+    <text x="54" y="150" class="txt">VSG 惯量与阻尼，重点讲清</text>
+    <text x="54" y="172" class="txt">Ts 延时、Ki 缩放和抗饱和。”</text>
+    <rect x="40" y="214" width="144" height="26" rx="6" fill="#059669" fill-opacity="0.22" stroke="#34d399" stroke-opacity="0.4"/>
+    <text x="112" y="231" text-anchor="middle" class="tag" fill="#6ee7b7">命中：DSP 代码画像</text>
+
+    <rect x="382" y="100" width="476" height="160" rx="8" fill="#111827" stroke="#34d399" stroke-opacity="0.35"/>
+    <text x="400" y="124" class="hdr" fill="#34d399">M3 模块 · 嵌入式 DSP 离散落地视角</text>
+    <text x="400" y="149" class="code">w[k] = w[k-1] + (Ts / J) * (Pm - Pe - D * (w[k-1] - w0));</text>
+    <text x="400" y="172" class="code">theta[k] = wrap_2pi(theta[k-1] + 0.5 * (w[k] + w[k-1]) * Ts);</text>
+    <text x="400" y="197" class="txt">• 口径对齐：单/双更新约 1.0~1.5*Ts 延时；并行 PI 中 Ki_code = Ki*Ts</text>
+    <text x="400" y="221" class="txt">• 编码坑点：功率限幅/故障限流时同步冻结或回算积分，防功角 Windup</text>
+    <text x="400" y="245" class="txt" fill="#6ee7b7">• 随堂测验：离散化误差、θ 限幅溢出与 Ki 量纲坑点单选题</text>
+  </g>
+</svg>

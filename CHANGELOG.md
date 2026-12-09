@@ -2,6 +2,13 @@
 
 本文件记录 `pcs-grid-forming-tutor` 的版本演进。
 
+## [v1.1.0] - 2026-12-09
+
+### 变更与增强
+- **去固定课数客制化，重构为模块化自适应体系**：用 [curriculum-modular.md](./pcs-grid-forming-tutor/references/curriculum-modular.md) 替换原固定 48 课文件，提供 **4 种弹性学习节奏**（极速入门 / 岗位实战 / 系统深造 / 按需点菜）与 **8 大知识模块（M1～M8）** 自由拼装；
+- **README 视觉动画与对照升级**：新增 `assets/` 下 3 个纯 CSS 动态矢量图（[hero-banner.svg](./assets/hero-banner.svg)、[focus-switch-demo.svg](./assets/focus-switch-demo.svg)、[workflow-animation.svg](./assets/workflow-animation.svg)），增加“普通 AI vs 加载本 Skill”折叠对比及 GitHub 原生 Alerts 提示；
+- **同步更新校验与示例**：更新 `SKILL.md`、`sample-prompts.md`、`eval-checklist.md`、`install.bat`、`install.sh` 与 `check-skill.ps1` 以全面适配模块化弹性节奏与 SVG 资产校验。
+
 ## [v1.0.0] - 2026-12-09
 
 ### 新增

@@ -63,10 +63,10 @@ fi
 mkdir -p "${DEST_DIR}"
 cp -R "${SRC_DIR}/." "${DEST_DIR}/"
 
-if [[ ! -f "${DEST_DIR}/SKILL.md" ]] || [[ ! -f "${DEST_DIR}/references/curriculum-48-lessons.md" ]]; then
+if [[ ! -f "${DEST_DIR}/SKILL.md" ]] || [[ ! -f "${DEST_DIR}/references/curriculum-modular.md" ]]; then
   echo "[ERROR] 安装校验失败，目标目录缺少核心文件: ${DEST_DIR}" >&2
   exit 1
 fi
 
 echo "[OK] 安装完成！目标目录: ${DEST_DIR}"
-echo "新开对话后可直接输入：用 pcs-grid-forming-tutor 从第 1 课开始学 PCS 构网。"
+echo "新开对话后可直接输入：用 pcs-grid-forming-tutor 按极速入门节奏带我学 M1 构网与跟网的底层差异。"

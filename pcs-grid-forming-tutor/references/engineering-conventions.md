@@ -17,7 +17,8 @@ fsw_Hz: ""                   # 开关频率，例如 5000 或 10000 Hz
 pi_structure: ""             # 示例: 并联式增量 PI (代码 Ki 已乘 Ts) / 串联式 PI
 target_grid_codes: ""        # 示例: 国标 GB/T、EN 50549-2、IEEE 1547
 default_focus: "均衡型"       # 可选: 均衡型 / 物理直觉型 / 理论建模型 / DSP代码型 / 现场排错型 / 标准速通型
-current_lesson: ""           # 可选: 例如 "第 1 课"（方便跨会话衔接）
+learning_pace: "岗位实战"    # 可选: 极速入门 / 岗位实战 / 系统深造 / 按需专题
+current_progress: ""         # 可选: 例如 "M3 · VSG 惯量与阻尼"（方便跨会话衔接）
 ```
 
 ## 2. 等功率变换 vs 等幅值变换通用对照表

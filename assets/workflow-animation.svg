@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 230" width="100%" role="img" aria-label="Skill 内部渐进式披露与自检工作流动画">
+  <defs>
+    <style>
+      .box-t { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .box-s { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #cbd5e1; }
+      .badge { font-family: "Segoe UI", sans-serif; font-size: 11px; font-weight: 700; fill: #0f172a; }
+      .flow-line { stroke-dasharray: 8 6; animation: dashMove 1.4s linear infinite; }
+      .node-pulse-1 { animation: nodeGlow 4s ease-in-out infinite 0s; }
+      .node-pulse-2 { animation: nodeGlow 4s ease-in-out infinite 1s; }
+      .node-pulse-3 { animation: nodeGlow 4s ease-in-out infinite 2s; }
+      .node-pulse-4 { animation: nodeGlow 4s ease-in-out infinite 3s; }
+      @keyframes dashMove {
+        from { stroke-dashoffset: 28; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes nodeGlow {
+        0%, 100% { stroke-opacity: 0.45; }
+        50% { stroke-opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="230" rx="14" fill="#0b1324" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="450" y="30" text-anchor="middle" class="box-t" fill="#94a3b8">渐进式披露管线：未命中领域时不占上下文，命中后按模块与侧重精准加载</text>
+
+  <!-- 流动连接线 -->
+  <line x1="205" y1="120" x2="245" y2="120" stroke="#38bdf8" stroke-width="2.5" class="flow-line"/>
+  <line x1="425" y1="120" x2="465" y2="120" stroke="#34d399" stroke-width="2.5" class="flow-line"/>
+  <line x1="645" y1="120" x2="685" y2="120" stroke="#fbbf24" stroke-width="2.5" class="flow-line"/>
+
+  <!-- 节点 1 -->
+  <g transform="translate(25, 58)">
+    <rect x="0" y="0" width="180" height="128" rx="10" fill="#111c33" stroke="#38bdf8" stroke-width="2" class="node-pulse-1"/>
+    <circle cx="24" cy="24" r="11" fill="#38bdf8"/>
+    <text x="24" y="28" text-anchor="middle" class="badge">1</text>
+    <text x="44" y="28" class="box-t">意图识别与定标</text>
+    <text x="16" y="58" class="box-s">• 仅先匹配 name + desc</text>
+    <text x="16" y="80" class="box-s">• 首次冷启动 1 句话定标</text>
+    <text x="16" y="102" class="box-s">• 读取个人口径配置区</text>
+  </g>
+
+  <!-- 节点 2 -->
+  <g transform="translate(245, 58)">
+    <rect x="0" y="0" width="180" height="128" rx="10" fill="#111c33" stroke="#34d399" stroke-width="2" class="node-pulse-2"/>
+    <circle cx="24" cy="24" r="11" fill="#34d399"/>
+    <text x="24" y="28" text-anchor="middle" class="badge">2</text>
+    <text x="44" y="28" class="box-t">节奏与侧重路由</text>
+    <text x="16" y="58" class="box-s">• 选定 4 种学习节奏之一</text>
+    <text x="16" y="80" class="box-s">• 拼装 M1~M8 知识模块</text>
+    <text x="16" y="102" class="box-s">• 匹配 5 类侧重动态讲法</text>
+  </g>
+
+  <!-- 节点 3 -->
+  <g transform="translate(465, 58)">
+    <rect x="0" y="0" width="180" height="128" rx="10" fill="#111c33" stroke="#fbbf24" stroke-width="2" class="node-pulse-3"/>
+    <circle cx="24" cy="24" r="11" fill="#fbbf24"/>
+    <text x="24" y="28" text-anchor="middle" class="badge">3</text>
+    <text x="44" y="28" class="box-t">工程口径红线锁</text>
+    <text x="16" y="58" class="box-s">• 标幺基值与等功率换算</text>
+    <text x="16" y="80" class="box-s">• 无功符号与离散 Ki 对齐</text>
+    <text x="16" y="102" class="box-s">• 防幻觉与强电安全提醒</text>
+  </g>
+
+  <!-- 节点 4 -->
+  <g transform="translate(685, 58)">
+    <rect x="0" y="0" width="190" height="128" rx="10" fill="#111c33" stroke="#a78bfa" stroke-width="2" class="node-pulse-4"/>
+    <circle cx="24" cy="24" r="11" fill="#a78bfa"/>
+    <text x="24" y="28" text-anchor="middle" class="badge">4</text>
+    <text x="44" y="28" class="box-t">交付闭环与防遗忘</text>
+    <text x="16" y="58" class="box-s">• 极简少公式物理总结</text>
+    <text x="16" y="80" class="box-s">• 可选自测题与弹性进度卡</text>
+    <text x="16" y="102" class="box-s">• 长对话切课复核防漂移</text>
+  </g>
+
+  <text x="450" y="212" text-anchor="middle" class="box-s" fill="#64748b">普通编程任务直接跳过本管线 · 支持 StudyMate / Obsidian / 离线脚本无依赖运行</text>
+</svg>

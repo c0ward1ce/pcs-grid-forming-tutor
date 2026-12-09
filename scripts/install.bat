@@ -78,8 +78,8 @@ if not exist "%DEST_DIR%\SKILL.md" (
     set "ERR_MSG=安装后校验失败：缺少 %DEST_DIR%\SKILL.md。"
     goto :FAIL
 )
-if not exist "%DEST_DIR%\references\curriculum-48-lessons.md" (
-    set "ERR_MSG=安装后校验失败：缺少 %DEST_DIR%\references\curriculum-48-lessons.md。"
+if not exist "%DEST_DIR%\references\curriculum-modular.md" (
+    set "ERR_MSG=安装后校验失败：缺少 %DEST_DIR%\references\curriculum-modular.md。"
     goto :FAIL
 )
 
@@ -88,7 +88,7 @@ echo [成功] 已完成安装并校验核心文件完整性！
 echo 安装路径：%DEST_DIR%
 echo.
 echo 使用提示：新开一个对话，输入以下内容即可触发：
-echo   用 pcs-grid-forming-tutor 从第 1 课开始系统带我学 PCS 构网（偏物理直觉）。
+echo   用 pcs-grid-forming-tutor 按极速入门节奏带我学 M1 构网与跟网的底层差异。
 echo.
 pause
 exit /b 0
