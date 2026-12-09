@@ -2,6 +2,13 @@
 
 本文件记录 `pcs-grid-forming-tutor` 的版本演进。
 
+## [v1.2.0] - 2026-12-09
+
+### 新增
+- **对齐 StudyMate 级别的权威资料溯源能力**（[resource-sourcing.md](./pcs-grid-forming-tutor/references/resource-sourcing.md)）：支持本地资料优先转存 `reference/`、标准四分节 `RESOURCES.md`、完整正文落盘 `sources/`、反截断铁律、礼貌抓取预算与 URL 核验摘要；
+- **双轨采图与电力电子配图规范**（[visual-assets-guide.md](./pcs-grid-forming-tutor/references/visual-assets-guide.md)）：轨道 A 复刻权威网页采图防线（`≥400px`、`≤500KB`、不裁剪改图、固定 7 列 `INDEX.md` + `Gaps`）；轨道 B 提供无 `<script>` 矢量 SVG / Mermaid / 交互 UI 自产图补位并统一入库；
+- 同步更新 `SKILL.md` 模式 C、自检清单、`sample-prompts.md`（示例 7）、`eval-checklist.md`（用例 7）、`README.md` 与 `scripts/check-skill.ps1`。
+
 ## [v1.1.0] - 2026-12-09
 
 ### 变更与增强

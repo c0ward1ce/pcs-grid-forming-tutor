@@ -93,7 +93,23 @@ if (Test-Path $currPath) {
     Add-CheckResult $false 'curriculum-modular.md 存在'
 }
 
-# 6. SVG 静态资产与安全性校验
+# 6. 资料溯源与双轨采图配图规范检查
+$resSourcingPath = Join-Path $skillDir 'references\resource-sourcing.md'
+$visGuidePath = Join-Path $skillDir 'references\visual-assets-guide.md'
+Add-CheckResult (Test-Path $resSourcingPath) 'resource-sourcing.md 存在'
+if (Test-Path $resSourcingPath) {
+    $resRaw = Get-Content -Path $resSourcingPath -Raw -Encoding UTF8
+    $hasFourSections = ($resRaw -match '## Knowledge') -and ($resRaw -match '## 易变内容的官方核对来源') -and ($resRaw -match '## Wisdom') -and ($resRaw -match '## Gaps')
+    Add-CheckResult $hasFourSections 'RESOURCES.md 四分节规范完整'
+}
+Add-CheckResult (Test-Path $visGuidePath) 'visual-assets-guide.md 存在'
+if (Test-Path $visGuidePath) {
+    $visRaw = Get-Content -Path $visGuidePath -Raw -Encoding UTF8
+    $hasSevenCols = ($visRaw -match '\| 文件 \| 主题标签 \| 一句话说明 \| 来源 URL \| 许可 \| 尺寸 \| 抓取日期 \|')
+    Add-CheckResult $hasSevenCols '图片库固定 7 列表头规范完整'
+}
+
+# 7. SVG 静态资产与安全性校验
 $expectedSvgs = @('hero-banner.svg', 'focus-switch-demo.svg', 'workflow-animation.svg')
 $svgIssues = @()
 foreach ($svgName in $expectedSvgs) {

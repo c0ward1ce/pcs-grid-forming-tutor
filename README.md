@@ -7,11 +7,12 @@
   <img src="https://img.shields.io/badge/Format-Agent%20Skill-0ea5e9.svg" alt="Agent Skill"/>
   <img src="https://img.shields.io/badge/Curriculum-8%20Modules%20Adaptive-10b981.svg" alt="8 Modules Adaptive"/>
   <img src="https://img.shields.io/badge/Focus-5%20Dynamic%20Modes-8b5cf6.svg" alt="5 Dynamic Modes"/>
+  <img src="https://img.shields.io/badge/Sourcing%20%26%20Visuals-Dual%20Track-ec4899.svg" alt="Dual Track Sourcing and Visuals"/>
   <img src="https://img.shields.io/badge/Dependencies-Zero-f59e0b.svg" alt="Zero Dependencies"/>
 </p>
 
 一个面向**储能变流器（PCS）构网控制学习与工程机理分析**的开源 Agent Skill。<br/>
-不绑死固定课表，按你的**岗位节奏**与**提问侧重**动态装配内容，并把**等功率变换、标幺基准、无功正负号、离散 PI 量纲**锁进每一行推导。
+不绑死固定课表，按你的**岗位节奏**与**提问侧重**动态装配内容，内置**权威资料溯源**与**双轨采图配图规范**，并把**等功率变换、标幺基准、无功正负号、离散 PI 量纲**锁进每一行推导。
 
 </div>
 
@@ -93,6 +94,20 @@
 | **嵌入式 DSP 代码实现** | “按岗位实战节奏、偏 DSP 离散落地讲 M3/M4 一次调压环，重点说延时、Ki 缩放和抗饱和。” |
 | **现场调试 / 波形排错** | “离网并机带不平衡负载时，负序环加在调制波端出现高频振荡，给出机理和先查后改步骤。” |
 | **并网标准 / 面试速通** | “用面试速通表格帮我梳理 M7 高低电压穿越要点，并出 5 道自测题。” |
+| **权威资料溯源与配图** | “帮我梳理 M3（VSG）和 M7（故障限流）的权威教材与论文清单，生成 RESOURCES.md 并配齐 7 列 INDEX.md 图库。” |
+
+---
+
+## 权威资料溯源与双轨采图配图
+
+不仅能讲课和排错，本 Skill 还将多智能体课程系统的**资料核查与采图标准**原生内置到了 [resource-sourcing.md](./pcs-grid-forming-tutor/references/resource-sourcing.md) 与 [visual-assets-guide.md](./pcs-grid-forming-tutor/references/visual-assets-guide.md)：
+
+- **权威资料溯源（`RESOURCES.md`）**：
+  - 只收教材、同行评审论文（IEEE/arXiv/OpenAlex）与原厂芯片/标准官方文档，拒收低质搬运博客；
+  - 完整网页正文可落盘至 `sources/`，遇到 403/登录墙/截断正文直接记入 `## Gaps`，**严禁拼接或脑补未核验内容**；交付前逐条核验 URL 可达性。
+- **双轨采图与配图（`INDEX.md`）**：
+  - **轨道 A（权威网页采图）**：只从 `RESOURCES.md` 点名站点抓 `≥400 px`、`≤500 KB` 的现成原图，不裁剪改图，严格按固定 7 列表头（`文件 / 主题标签 / 一句话说明 / 来源 URL / 许可 / 尺寸 / 抓取日期`）登记并记录 `Gaps`；
+  - **轨道 B（电力电子矢量/交互自产）**：当网页缺图或需调参演示时，自动生成无 `<script>` 矢量框图、Mermaid 图或交互调参演示，并与轨道 A 统一入库登记。
 
 ---
 
@@ -119,11 +134,13 @@
     ├── references/
     │   ├── curriculum-modular.md            # 4 种节奏 × 8 大模块 × 5 类侧重自适应规范
     │   ├── engineering-conventions.md       # 个人参数配置区 + 等功率/离散 PI 口径核对表
-    │   └── engineering-topics-template.md   # 6 大高频排错主题 + 个人案例自记录模板
+    │   ├── engineering-topics-template.md   # 6 大高频排错主题 + 个人案例自记录模板
+    │   ├── resource-sourcing.md             # 权威资料溯源与 RESOURCES.md 四分节规范
+    │   └── visual-assets-guide.md           # 双轨网页采图（7 列 INDEX.md）与自产配图规范
     ├── examples/
-    │   └── sample-prompts.md                # 6 个覆盖不同节奏与侧重的开场示例
+    │   └── sample-prompts.md                # 7 个覆盖不同节奏、侧重与采图溯源的示例
     └── evals/
-        └── eval-checklist.md                # 多模型回归验收测试集（6 个测试用例）
+        └── eval-checklist.md                # 多模型回归验收测试集（7 个测试用例）
 ```
 
 ---

@@ -25,9 +25,12 @@ description: >-
 - **模式 B：控制机理与环路排错**
   - 适用场景：探讨功率振荡、并机环流、负序控制叠加位置、弱电网耦合、故障限流与三电平调制/中点平衡机理。
   - 执行规则：读取 [engineering-conventions.md](./references/engineering-conventions.md) 与 [engineering-topics-template.md](./references/engineering-topics-template.md)。先锁定或确认计算口径，再沿“扰动源 $\rightarrow$ 环路传递 $\rightarrow$ 等效阻抗/阻尼变化 $\rightarrow$ 调参方向”展开；环路原理的**最终总结尽量少放公式**，侧重清晰的物理直觉与工程判据。
-- **模式 C：可视化直觉与文献精读**
-  - 适用场景：需要直观观察惯量/阻尼/虚拟阻抗动态响应、绘制控制框图或对比学术论文算法。
-  - 协作策略：若当前宿主环境具备交互 UI、画图或学术文献工具，按需联动生成滑块演示、框图或文献检索换算；若不具备对应扩展，自动降级为 Mermaid 框图、ASCII 示意或参数对照表，不强依赖外部插件。
+- **模式 C：权威资料溯源、双轨采图配图与文献精读**
+  - 适用场景：需要收集权威教材/官方文档、对比论文算法、搭建带图课程库、绘制控制框图或交互演示惯量/阻尼/虚拟阻抗动态响应。
+  - 协作策略：
+    - **资料溯源先行**：读取 [resource-sourcing.md](./references/resource-sourcing.md)，优先处理用户提供的本地资料，再检索教材、同行评审论文与官方技术文档，按 `RESOURCES.md` 四分节建档并把完整正文落盘至 `sources/`（严禁拼接截断正文），交付前核验 URL 可达性；
+    - **双轨采图与配图**：读取 [visual-assets-guide.md](./references/visual-assets-guide.md)，主干清单定稿后按需并发执行轨道 A（从点名站点抓 ≥400px、≤500KB 原图，不改图，写入 7 列 `INDEX.md` 并记 `Gaps`）与轨道 B（自产无 `<script>` 矢量 SVG、Mermaid/框图或交互 UI 滑块演示）；
+    - **多代理与零依赖优雅降级**：宿主支持学术检索插件、`invoke_subagent` 或交互 UI 时自动协同；无任何扩展时由主模型按同等四分节/7 列标准执行，未打开核验的链接如实标注“待在线核验”。
 - **模式 D：笔记沉淀与跨会话进度持久化**
   - 适用场景：用户要求保存学习记录、整理知识库或跨会话续接进度。
   - 协作策略：配合用户当前的笔记或学习管理工具（如普通 Markdown、`progress.md`、Obsidian 或 StudyMate）归档，不预设任何固定本机磁盘路径。
@@ -48,12 +51,14 @@ description: >-
 3. 标幺基准、变换形式与无功正负号是否已显式声明并闭环一致？
 4. 若为模式 A 上课，是否已匹配用户的学习节奏与提问侧重，并配齐按需自测题与末尾弹性进度卡？
 5. 环路控制原理的最终总结部分是否做到了“少放公式、重物理直觉与工程判据”？
-6. 涉及标准条款或真机调参时，是否严守不编造条款与强电安全提示红线？
+6. 涉及标准条款或真机调参时，是否严守不编造条款与强电安全提示红线？（若执行了资料溯源或采图配图，是否已核验 URL 可达性、7 列索引完整与 `Gaps` 如实记录？）
 
 ## 5. 参考与示例索引
 
 - 工程计算口径速查与个人参数模板：[engineering-conventions.md](./references/engineering-conventions.md)
 - 8 大知识模块与弹性自适应学习规范：[curriculum-modular.md](./references/curriculum-modular.md)
 - PCS 构网高频排错主题与自记录模板：[engineering-topics-template.md](./references/engineering-topics-template.md)
+- 权威资料溯源与 `RESOURCES.md` 四分节规范：[resource-sourcing.md](./references/resource-sourcing.md)
+- 双轨网页采图（7 列 `INDEX.md`）与矢量自产配图规范：[visual-assets-guide.md](./references/visual-assets-guide.md)
 - 不同学习侧重的典型提问示例：[sample-prompts.md](./examples/sample-prompts.md)
 - 多模型回归验收测试集（仅在用户要求验收本 Skill 时按需读取）：[eval-checklist.md](./evals/eval-checklist.md)
